@@ -1,0 +1,132 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-navy-950: #0B1028;
+  --color-navy-900: #111633;
+  --color-navy-800: #151B3B;
+  --color-navy-700: #1E274F;
+  --color-violet-brand: #5546F5;
+  --color-violet-soft: #7866FF;
+  --color-canvas-light: #F5F5FF;
+  --color-canvas-dark: #0A0E21;
+  --color-ink-light: #151B3A;
+  --color-ink-muted: #646D8F;
+  --color-line-light: #E5E7F2;
+  --color-line-dark: #222B4A;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #F5F5FF;
+    color: #151B3A;
+    transition: background-color 200ms ease, color 200ms ease;
+    overflow-x: hidden;
+  }
+
+  .dark body {
+    background-color: #0A0E21;
+    color: #E8ECFF;
+  }
+
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    transition-property: color, background-color, border-color, opacity, box-shadow, transform;
+    transition-duration: 180ms;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+/* Soft ambient header wave backdrop inspired by StudentHub references */
+.app-canvas-bg {
+  background-color: #F5F5FF;
+  background-image:
+    radial-gradient(ellipse 65% 45% at 88% 0%, rgba(120, 102, 255, 0.14), transparent 65%),
+    radial-gradient(ellipse 45% 35% at 25% 10%, rgba(85, 70, 245, 0.06), transparent 60%);
+}
+
+.dark .app-canvas-bg {
+  background-color: #0A0E21;
+  background-image:
+    radial-gradient(ellipse 65% 45% at 88% 0%, rgba(85, 70, 245, 0.18), transparent 65%),
+    radial-gradient(ellipse 45% 35% at 20% 10%, rgba(120, 102, 255, 0.08), transparent 60%);
+}
+
+.sidebar-navy-bg {
+  background-color: #0B1028;
+  background-image:
+    radial-gradient(ellipse 90% 45% at 15% 100%, rgba(85, 70, 245, 0.22), transparent 65%),
+    radial-gradient(ellipse 75% 35% at 85% 0%, rgba(120, 102, 255, 0.12), transparent 60%);
+}
+
+.surface-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E5E7F2;
+  box-shadow: 0 2px 10px -4px rgba(21, 27, 58, 0.05);
+}
+
+.dark .surface-card {
+  background-color: #131936;
+  border: 1px solid #222B4A;
+  box-shadow: 0 2px 12px -4px rgba(0, 0, 0, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(115, 123, 155, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(85, 70, 245, 0.45);
+}
+
+/* Subtle fade-in for page transitions */
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: pageEnter 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
