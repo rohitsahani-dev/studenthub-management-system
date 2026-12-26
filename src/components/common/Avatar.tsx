@@ -24,7 +24,7 @@ export function Avatar({ name, src, size = 'md', className = '' }: AvatarProps) 
         src={src}
         alt={name}
         referrerPolicy="no-referrer"
-        className={`rounded-full object-cover shrink-0 border border-white/80 dark:border-[#2A3459] ${SIZE_MAP[size]} ${className}`}
+        className={`rounded-full object-cover shrink-0 border border-white/80 dark:border-[#303947] ${SIZE_MAP[size]} ${className}`}
       />
     );
   }

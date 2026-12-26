@@ -117,8 +117,8 @@ export function StudentForm({
             {/* Personal Information */}
             <section>
               <div className="flex items-center gap-2.5 mb-4">
-                <User className="w-4.5 h-4.5 text-[#5546F5] dark:text-[#988BFF]" />
-                <h2 className="text-base font-bold text-[#151B3A] dark:text-[#E8ECFF]">
+                <User className="w-4.5 h-4.5 text-[#5546F5] dark:text-[#60A5FA]" />
+                <h2 className="text-base font-bold text-[#151B3A] dark:text-[#F1F5F9]">
                   Personal Information
                 </h2>
               </div>
@@ -174,7 +174,7 @@ export function StudentForm({
 
               {/* Gender selection */}
               <div className="mt-4 space-y-1.5">
-                <span className="block text-sm font-semibold text-[#151B3A] dark:text-[#E8ECFF]">
+                <span className="block text-sm font-semibold text-[#151B3A] dark:text-[#F1F5F9]">
                   Gender<span className="text-[#EF4444] ml-0.5">*</span>
                 </span>
                 <div
@@ -189,10 +189,10 @@ export function StudentForm({
                         key={option}
                         className={`h-11 px-3 rounded-xl border flex items-center gap-2.5 text-sm font-medium cursor-pointer transition-colors ${
                           selected
-                            ? 'border-[#5546F5] bg-[#F3F2FF] dark:bg-[#5546F5]/15 text-[#151B3A] dark:text-white'
+                            ? 'border-[#5546F5] bg-[#F3F2FF] dark:border-[#60A5FA] dark:bg-[#60A5FA]/14 text-[#151B3A] dark:text-[#F1F5F9]'
                             : errors.gender
-                              ? 'border-[#EF4444] bg-white dark:bg-[#0F152E] text-[#4E577A] dark:text-slate-300'
-                              : 'border-[#DCE0EE] dark:border-[#273156] bg-white dark:bg-[#0F152E] text-[#4E577A] dark:text-slate-300 hover:bg-[#F7F8FF] dark:hover:bg-[#182040]'
+                              ? 'border-[#EF4444] bg-white dark:bg-[#222A36] text-[#4E577A] dark:text-[#94A3B8]'
+                              : 'border-[#DCE0EE] dark:border-[#303947] bg-white dark:bg-[#222A36] text-[#4E577A] dark:text-[#94A3B8] hover:bg-[#F7F8FF] dark:hover:bg-[#252E3B]'
                         }`}
                       >
                         <input
@@ -201,7 +201,7 @@ export function StudentForm({
                           value={option}
                           checked={selected}
                           onChange={() => updateField('gender', option)}
-                          className="accent-[#5546F5] w-4 h-4 cursor-pointer"
+                          className="accent-[#5546F5] dark:accent-[#60A5FA] w-4 h-4 cursor-pointer"
                         />
                         <span>{option}</span>
                       </label>
@@ -218,10 +218,10 @@ export function StudentForm({
             </section>
 
             {/* Academic & Additional Details */}
-            <section className="pt-5 border-t border-[#EFF1F8] dark:border-[#20294C]">
+            <section className="pt-5 border-t border-[#EFF1F8] dark:border-[#303947]">
               <div className="flex items-center gap-2.5 mb-4">
-                <GraduationCap className="w-4.5 h-4.5 text-[#5546F5] dark:text-[#988BFF]" />
-                <h2 className="text-base font-bold text-[#151B3A] dark:text-[#E8ECFF]">
+                <GraduationCap className="w-4.5 h-4.5 text-[#5546F5] dark:text-[#60A5FA]" />
+                <h2 className="text-base font-bold text-[#151B3A] dark:text-[#F1F5F9]">
                   Academic &amp; Additional Details
                 </h2>
               </div>
@@ -277,7 +277,7 @@ export function StudentForm({
           </div>
 
           {/* Actions */}
-          <div className="mt-7 pt-5 border-t border-[#EFF1F8] dark:border-[#20294C] grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="mt-7 pt-5 border-t border-[#EFF1F8] dark:border-[#303947] grid grid-cols-1 sm:grid-cols-2 gap-3">
             <Button
               type="submit"
               size="lg"
@@ -302,13 +302,13 @@ export function StudentForm({
         </form>
 
         {/* Right: Visual Feature Panel */}
-        <aside className="xl:col-span-4 rounded-2xl border border-[#DFE2F7] dark:border-[#242E52] bg-gradient-to-b from-[#EDEFFF] via-[#F4F4FF] to-[#E6E8FF] dark:from-[#171E3E] dark:via-[#141A36] dark:to-[#111630] p-6 sm:p-7 flex flex-col justify-between">
+        <aside className="xl:col-span-4 rounded-2xl border border-[#DFE2F7] dark:border-[#303947] bg-gradient-to-b from-[#EDEFFF] via-[#F4F4FF] to-[#E6E8FF] dark:from-[#191F29] dark:via-[#191F29] dark:to-[#131820] p-6 sm:p-7 flex flex-col justify-between">
           <div className="flex flex-col items-center text-center">
             <EducationIllustration className="w-48 h-40 mb-2" />
-            <h2 className="text-xl font-bold text-[#151B3A] dark:text-[#E8ECFF]">
+            <h2 className="text-xl font-bold text-[#151B3A] dark:text-[#F1F5F9]">
               {mode === 'create' ? 'Register New Student' : `Editing ${editingStudentId}`}
             </h2>
-            <p className="mt-1 text-sm text-[#5A6282] dark:text-slate-400">
+            <p className="mt-1 text-sm text-[#5A6282] dark:text-[#94A3B8]">
               {mode === 'create'
                 ? 'Join our growing community of learners'
                 : 'Changes preserve the original student ID automatically'}
@@ -316,43 +316,43 @@ export function StudentForm({
           </div>
 
           <div className="mt-6 space-y-3">
-            <div className="flex items-center gap-3.5 rounded-xl bg-white/85 dark:bg-[#0F152E]/80 border border-white dark:border-[#273156] p-3.5">
-              <div className="w-10 h-10 rounded-xl bg-violet-100 text-[#5546F5] dark:bg-violet-500/20 dark:text-[#988BFF] flex items-center justify-center shrink-0">
+            <div className="flex items-center gap-3.5 rounded-xl bg-white/85 dark:bg-[#222A36] border border-white dark:border-[#303947] p-3.5">
+              <div className="w-10 h-10 rounded-xl bg-violet-100 text-[#5546F5] dark:bg-[#60A5FA]/15 dark:text-[#60A5FA] flex items-center justify-center shrink-0">
                 <Zap className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-sm font-bold text-[#151B3A] dark:text-[#E8ECFF]">
+                <p className="text-sm font-bold text-[#151B3A] dark:text-[#F1F5F9]">
                   Quick Registration
                 </p>
-                <p className="text-xs text-[#646D8F] dark:text-slate-400">
+                <p className="text-xs text-[#646D8F] dark:text-[#94A3B8]">
                   Add new students with automatic ID assignment
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-3.5 rounded-xl bg-white/85 dark:bg-[#0F152E]/80 border border-white dark:border-[#273156] p-3.5">
-              <div className="w-10 h-10 rounded-xl bg-emerald-100 text-[#16A36A] dark:bg-emerald-500/20 dark:text-emerald-300 flex items-center justify-center shrink-0">
+            <div className="flex items-center gap-3.5 rounded-xl bg-white/85 dark:bg-[#222A36] border border-white dark:border-[#303947] p-3.5">
+              <div className="w-10 h-10 rounded-xl bg-emerald-100 text-[#16A36A] dark:bg-[#2DD4BF]/15 dark:text-[#2DD4BF] flex items-center justify-center shrink-0">
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-sm font-bold text-[#151B3A] dark:text-[#E8ECFF]">
+                <p className="text-sm font-bold text-[#151B3A] dark:text-[#F1F5F9]">
                   Secure &amp; Reliable
                 </p>
-                <p className="text-xs text-[#646D8F] dark:text-slate-400">
+                <p className="text-xs text-[#646D8F] dark:text-[#94A3B8]">
                   Inline validation prevents duplicate emails
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-3.5 rounded-xl bg-white/85 dark:bg-[#0F152E]/80 border border-white dark:border-[#273156] p-3.5">
-              <div className="w-10 h-10 rounded-xl bg-sky-100 text-sky-600 dark:bg-sky-500/20 dark:text-sky-300 flex items-center justify-center shrink-0">
+            <div className="flex items-center gap-3.5 rounded-xl bg-white/85 dark:bg-[#222A36] border border-white dark:border-[#303947] p-3.5">
+              <div className="w-10 h-10 rounded-xl bg-sky-100 text-sky-600 dark:bg-[#94A3B8]/15 dark:text-[#CBD5E1] flex items-center justify-center shrink-0">
                 <BarChart3 className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-sm font-bold text-[#151B3A] dark:text-[#E8ECFF]">
+                <p className="text-sm font-bold text-[#151B3A] dark:text-[#F1F5F9]">
                   Easy Management
                 </p>
-                <p className="text-xs text-[#646D8F] dark:text-slate-400">
+                <p className="text-xs text-[#646D8F] dark:text-[#94A3B8]">
                   Statistics and analytics update instantly
                 </p>
               </div>

@@ -32,9 +32,13 @@
     overflow-x: hidden;
   }
 
+  .dark {
+    color-scheme: dark;
+  }
+
   .dark body {
-    background-color: #0A0E21;
-    color: #E8ECFF;
+    background-color: #101318;
+    color: #F1F5F9;
   }
 
   button,
@@ -57,10 +61,10 @@
 }
 
 .dark .app-canvas-bg {
-  background-color: #0A0E21;
+  background-color: #101318;
   background-image:
-    radial-gradient(ellipse 65% 45% at 88% 0%, rgba(85, 70, 245, 0.18), transparent 65%),
-    radial-gradient(ellipse 45% 35% at 20% 10%, rgba(120, 102, 255, 0.08), transparent 60%);
+    radial-gradient(ellipse 65% 45% at 88% 0%, rgba(96, 165, 250, 0.08), transparent 65%),
+    radial-gradient(ellipse 45% 35% at 20% 10%, rgba(45, 212, 191, 0.045), transparent 60%);
 }
 
 .sidebar-navy-bg {
@@ -70,6 +74,13 @@
     radial-gradient(ellipse 75% 35% at 85% 0%, rgba(120, 102, 255, 0.12), transparent 60%);
 }
 
+.dark .sidebar-navy-bg {
+  background-color: #0B0E13;
+  background-image:
+    radial-gradient(ellipse 85% 42% at 15% 100%, rgba(96, 165, 250, 0.07), transparent 65%),
+    radial-gradient(ellipse 70% 30% at 85% 0%, rgba(45, 212, 191, 0.04), transparent 60%);
+}
+
 .surface-card {
   background-color: #FFFFFF;
   border: 1px solid #E5E7F2;
@@ -77,9 +88,9 @@
 }
 
 .dark .surface-card {
-  background-color: #131936;
-  border: 1px solid #222B4A;
-  box-shadow: 0 2px 12px -4px rgba(0, 0, 0, 0.35);
+  background-color: #191F29;
+  border: 1px solid #303947;
+  box-shadow: 0 4px 20px -6px rgba(0, 0, 0, 0.45);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -113,6 +124,14 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(85, 70, 245, 0.45);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(96, 165, 250, 0.45);
 }
 
 /* Subtle fade-in for page transitions */

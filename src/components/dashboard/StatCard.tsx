@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { useStudents } from '../../context/StudentContext';
 
 type StatAccent = 'blue' | 'green' | 'violet' | 'amber';
 
@@ -13,30 +14,45 @@ interface StatCardProps {
 
 const ACCENT_MAP: Record<
   StatAccent,
-  { iconBg: string; stroke: string; fill: string; text: string }
+  {
+    iconBg: string;
+    stroke: string;
+    darkStroke: string;
+    fill: string;
+    darkFill: string;
+    text: string;
+  }
 > = {
   blue: {
-    iconBg: 'bg-sky-50 text-sky-600 dark:bg-sky-500/15 dark:text-sky-300',
+    iconBg: 'bg-sky-50 text-sky-600 dark:bg-[#60A5FA]/15 dark:text-[#60A5FA]',
     stroke: '#3B82F6',
+    darkStroke: '#60A5FA',
     fill: 'rgba(59, 130, 246, 0.14)',
-    text: 'text-sky-700 dark:text-sky-300',
+    darkFill: 'rgba(96, 165, 250, 0.16)',
+    text: 'text-sky-700 dark:text-[#60A5FA]',
   },
   green: {
-    iconBg: 'bg-emerald-50 text-[#16A36A] dark:bg-emerald-500/15 dark:text-emerald-300',
+    iconBg: 'bg-emerald-50 text-[#16A36A] dark:bg-[#2DD4BF]/15 dark:text-[#2DD4BF]',
     stroke: '#16A36A',
+    darkStroke: '#2DD4BF',
     fill: 'rgba(22, 163, 106, 0.14)',
-    text: 'text-[#16A36A] dark:text-emerald-300',
+    darkFill: 'rgba(45, 212, 191, 0.15)',
+    text: 'text-[#16A36A] dark:text-[#2DD4BF]',
   },
   violet: {
-    iconBg: 'bg-violet-50 text-[#5546F5] dark:bg-violet-500/15 dark:text-violet-300',
+    iconBg: 'bg-violet-50 text-[#5546F5] dark:bg-[#94A3B8]/15 dark:text-[#CBD5E1]',
     stroke: '#6B5BFF',
+    darkStroke: '#94A3B8',
     fill: 'rgba(107, 91, 255, 0.16)',
-    text: 'text-[#5546F5] dark:text-violet-300',
+    darkFill: 'rgba(148, 163, 184, 0.15)',
+    text: 'text-[#5546F5] dark:text-[#CBD5E1]',
   },
   amber: {
-    iconBg: 'bg-amber-50 text-amber-600 dark:bg-amber-500/15 dark:text-amber-300',
+    iconBg: 'bg-amber-50 text-amber-600 dark:bg-amber-400/15 dark:text-amber-300',
     stroke: '#F59E0B',
+    darkStroke: '#FBBF24',
     fill: 'rgba(245, 158, 11, 0.16)',
+    darkFill: 'rgba(251, 191, 36, 0.14)',
     text: 'text-amber-700 dark:text-amber-300',
   },
 };
@@ -97,6 +113,8 @@ export function StatCard({
   accent,
   sparkline,
 }: StatCardProps) {
+  const { settings } = useStudents();
+  const isDark = settings.theme === 'dark';
   const styles = ACCENT_MAP[accent];
 
   return (
@@ -108,7 +126,7 @@ export function StatCard({
           >
             {icon}
           </div>
-          <p className="text-[26px] leading-none font-bold text-[#151B3A] dark:text-[#E8ECFF] tabular-nums">
+          <p className="text-[26px] leading-none font-bold text-[#151B3A] dark:text-[#F1F5F9] tabular-nums">
             {value}
           </p>
         </div>
@@ -121,11 +139,15 @@ export function StatCard({
       </div>
 
       <div className="flex items-end justify-between gap-3">
-        <p className="text-[13px] font-semibold text-[#4E577A] dark:text-slate-300 leading-snug whitespace-nowrap">
+        <p className="text-[13px] font-semibold text-[#4E577A] dark:text-[#94A3B8] leading-snug whitespace-nowrap">
           {label}
         </p>
         {sparkline ? (
-          <MiniSparkline points={sparkline} stroke={styles.stroke} fill={styles.fill} />
+          <MiniSparkline
+            points={sparkline}
+            stroke={isDark ? styles.darkStroke : styles.stroke}
+            fill={isDark ? styles.darkFill : styles.fill}
+          />
         ) : null}
       </div>
     </div>

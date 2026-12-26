@@ -31,12 +31,12 @@ function SortIcon({
   direction?: SortDirection;
 }) {
   if (activeField !== field) {
-    return <ArrowUpDown className="w-3.5 h-3.5 text-[#9AA2BF] dark:text-slate-500" />;
+    return <ArrowUpDown className="w-3.5 h-3.5 text-[#9AA2BF] dark:text-[#94A3B8]/70" />;
   }
   return direction === 'asc' ? (
-    <ArrowUp className="w-3.5 h-3.5 text-[#5546F5] dark:text-[#988BFF]" />
+    <ArrowUp className="w-3.5 h-3.5 text-[#5546F5] dark:text-[#60A5FA]" />
   ) : (
-    <ArrowDown className="w-3.5 h-3.5 text-[#5546F5] dark:text-[#988BFF]" />
+    <ArrowDown className="w-3.5 h-3.5 text-[#5546F5] dark:text-[#60A5FA]" />
   );
 }
 
@@ -65,7 +65,7 @@ export function StudentTable({
       <button
         type="button"
         onClick={() => onSort(field)}
-        className="inline-flex items-center gap-1.5 hover:text-[#151B3A] dark:hover:text-white cursor-pointer whitespace-nowrap"
+        className="inline-flex items-center gap-1.5 hover:text-[#151B3A] dark:hover:text-[#F1F5F9] cursor-pointer whitespace-nowrap"
       >
         <span>{label}</span>
         <SortIcon field={field} activeField={sortField} direction={sortDirection} />
@@ -77,7 +77,7 @@ export function StudentTable({
     <div className="w-full overflow-x-auto">
       <table className="w-full text-left border-collapse min-w-[780px]">
         <thead>
-          <tr className="bg-[#F4F5FC] dark:bg-[#0F152E] text-xs font-semibold text-[#5A6282] dark:text-slate-300 border-y border-[#E5E7F2] dark:border-[#222B4A]">
+          <tr className="bg-[#F4F5FC] dark:bg-[#222A36] text-xs font-semibold text-[#5A6282] dark:text-[#94A3B8] border-y border-[#E5E7F2] dark:border-[#303947]">
             {showCheckboxes ? (
               <th className="py-3 pl-4 pr-2 w-10">
                 <input
@@ -88,7 +88,7 @@ export function StudentTable({
                   }}
                   onChange={() => onToggleSelectAll?.()}
                   aria-label="Select all students on this page"
-                  className="w-4 h-4 rounded border-[#CBD1E6] text-[#5546F5] focus:ring-[#5546F5] cursor-pointer accent-[#5546F5]"
+                  className="w-4 h-4 rounded border-[#CBD1E6] text-[#5546F5] focus:ring-[#5546F5] cursor-pointer accent-[#5546F5] dark:accent-[#60A5FA]"
                 />
               </th>
             ) : null}
@@ -114,7 +114,7 @@ export function StudentTable({
             <th className="py-3 pl-4 pr-4 text-right whitespace-nowrap">Actions</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-[#EFF1F8] dark:divide-[#1F2746] text-sm">
+        <tbody className="divide-y divide-[#EFF1F8] dark:divide-[#303947] text-sm">
           {students.map((student) => {
             const isSelected = selectedIds.includes(student.id);
             return (
@@ -122,8 +122,8 @@ export function StudentTable({
                 key={student.id}
                 className={`transition-colors ${
                   isSelected
-                    ? 'bg-[#F3F2FF] dark:bg-[#5546F5]/10'
-                    : 'hover:bg-[#F9FAFF] dark:hover:bg-[#192142]'
+                    ? 'bg-[#F3F2FF] dark:bg-[#60A5FA]/10'
+                    : 'hover:bg-[#F9FAFF] dark:hover:bg-[#252E3B]'
                 }`}
               >
                 {showCheckboxes ? (
@@ -133,13 +133,13 @@ export function StudentTable({
                       checked={isSelected}
                       onChange={() => onToggleSelect?.(student.id)}
                       aria-label={`Select ${student.fullName}`}
-                      className="w-4 h-4 rounded border-[#CBD1E6] text-[#5546F5] focus:ring-[#5546F5] cursor-pointer accent-[#5546F5]"
+                      className="w-4 h-4 rounded border-[#CBD1E6] text-[#5546F5] focus:ring-[#5546F5] cursor-pointer accent-[#5546F5] dark:accent-[#60A5FA]"
                     />
                   </td>
                 ) : null}
 
                 {compactIdColumn ? (
-                  <td className="py-3 px-4 font-mono text-xs font-semibold text-[#151B3A] dark:text-slate-200 tabular-nums whitespace-nowrap">
+                  <td className="py-3 px-4 font-mono text-xs font-semibold text-[#151B3A] dark:text-[#F1F5F9] tabular-nums whitespace-nowrap">
                     {student.id}
                   </td>
                 ) : null}
@@ -151,11 +151,11 @@ export function StudentTable({
                   >
                     <Avatar name={student.fullName} src={student.avatarUrl} size="md" />
                     <div className="min-w-0">
-                      <p className="font-semibold text-[#151B3A] dark:text-[#E8ECFF] group-hover:text-[#5546F5] dark:group-hover:text-[#988BFF] truncate">
+                      <p className="font-semibold text-[#151B3A] dark:text-[#F1F5F9] group-hover:text-[#5546F5] dark:group-hover:text-[#60A5FA] truncate">
                         {student.fullName}
                       </p>
                       {!compactIdColumn ? (
-                        <p className="font-mono text-[11px] text-[#737B9B] dark:text-slate-400 tabular-nums">
+                        <p className="font-mono text-[11px] text-[#737B9B] dark:text-[#94A3B8] tabular-nums">
                           {student.id}
                         </p>
                       ) : null}
@@ -163,11 +163,11 @@ export function StudentTable({
                   </Link>
                 </td>
 
-                <td className="py-3 px-4 text-[#4E577A] dark:text-slate-300 max-w-[210px] truncate">
+                <td className="py-3 px-4 text-[#4E577A] dark:text-[#94A3B8] max-w-[210px] truncate">
                   {student.email}
                 </td>
 
-                <td className="py-3 px-4 font-mono text-xs text-[#4E577A] dark:text-slate-300 tabular-nums whitespace-nowrap">
+                <td className="py-3 px-4 font-mono text-xs text-[#4E577A] dark:text-[#94A3B8] tabular-nums whitespace-nowrap">
                   {student.phone}
                 </td>
 
@@ -191,7 +191,7 @@ export function StudentTable({
                   </span>
                 </td>
 
-                <td className="py-3 px-4 text-[#4E577A] dark:text-slate-300 tabular-nums whitespace-nowrap">
+                <td className="py-3 px-4 text-[#4E577A] dark:text-[#94A3B8] tabular-nums whitespace-nowrap">
                   {formatDisplayDate(student.enrollmentDate)}
                 </td>
 
@@ -201,7 +201,7 @@ export function StudentTable({
                       to={`/students/${student.id}`}
                       aria-label={`View ${student.fullName}`}
                       title={`View ${student.fullName}`}
-                      className="w-8 h-8 rounded-lg inline-flex items-center justify-center text-[#5546F5] dark:text-[#988BFF] bg-[#EEF0FF]/70 dark:bg-[#5546F5]/15 hover:bg-[#5546F5] hover:text-white"
+                      className="w-8 h-8 rounded-lg inline-flex items-center justify-center text-[#5546F5] dark:text-[#60A5FA] bg-[#EEF0FF]/70 dark:bg-[#60A5FA]/15 hover:bg-[#5546F5] hover:text-white dark:hover:bg-[#60A5FA] dark:hover:text-[#0B0E13]"
                     >
                       <Eye className="w-4 h-4" />
                     </Link>
@@ -209,7 +209,7 @@ export function StudentTable({
                       to={`/students/${student.id}/edit`}
                       aria-label={`Edit ${student.fullName}`}
                       title={`Edit ${student.fullName}`}
-                      className="w-8 h-8 rounded-lg inline-flex items-center justify-center text-[#3B5BDB] dark:text-sky-300 bg-sky-50 dark:bg-sky-500/15 hover:bg-sky-600 hover:text-white"
+                      className="w-8 h-8 rounded-lg inline-flex items-center justify-center text-[#3B5BDB] dark:text-[#2DD4BF] bg-sky-50 dark:bg-[#2DD4BF]/15 hover:bg-sky-600 hover:text-white dark:hover:bg-[#2DD4BF] dark:hover:text-[#0B0E13]"
                     >
                       <Pencil className="w-3.5 h-3.5" />
                     </Link>
@@ -218,7 +218,7 @@ export function StudentTable({
                       onClick={() => onDelete(student)}
                       aria-label={`Delete ${student.fullName}`}
                       title={`Delete ${student.fullName}`}
-                      className="w-8 h-8 rounded-lg inline-flex items-center justify-center text-[#EF4444] dark:text-rose-400 bg-rose-50 dark:bg-rose-500/15 hover:bg-[#EF4444] hover:text-white cursor-pointer"
+                      className="w-8 h-8 rounded-lg inline-flex items-center justify-center text-[#EF4444] dark:text-rose-400 bg-rose-50 dark:bg-rose-500/15 hover:bg-[#EF4444] hover:text-white dark:hover:bg-rose-500 dark:hover:text-white cursor-pointer"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>

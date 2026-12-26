@@ -90,23 +90,23 @@ export function Settings() {
   return (
     <div className="space-y-6 page-enter max-w-4xl">
       <div>
-        <h1 className="text-2xl sm:text-[28px] font-bold tracking-tight text-[#151B3A] dark:text-[#E8ECFF]">
+        <h1 className="text-2xl sm:text-[28px] font-bold tracking-tight text-[#151B3A] dark:text-[#F1F5F9]">
           Settings
         </h1>
-        <p className="mt-1 text-sm text-[#646D8F] dark:text-slate-400">
+        <p className="mt-1 text-sm text-[#646D8F] dark:text-[#94A3B8]">
           Configure administrator details, appearance preferences, and local data management.
         </p>
       </div>
 
       {/* Administrator Profile & Table Preferences */}
       <form onSubmit={handleSaveProfile} noValidate className="surface-card rounded-2xl p-6 space-y-5">
-        <div className="flex items-center gap-2.5 pb-4 border-b border-[#EFF1F8] dark:border-[#20294C]">
-          <UserCog className="w-5 h-5 text-[#5546F5] dark:text-[#988BFF] shrink-0" />
+        <div className="flex items-center gap-2.5 pb-4 border-b border-[#EFF1F8] dark:border-[#303947]">
+          <UserCog className="w-5 h-5 text-[#5546F5] dark:text-[#60A5FA] shrink-0" />
           <div>
-            <h2 className="text-base font-bold text-[#151B3A] dark:text-[#E8ECFF]">
+            <h2 className="text-base font-bold text-[#151B3A] dark:text-[#F1F5F9]">
               Administrator Profile &amp; Preferences
             </h2>
-            <p className="text-xs text-[#646D8F] dark:text-slate-400">
+            <p className="text-xs text-[#646D8F] dark:text-[#94A3B8]">
               Updates are reflected immediately across the sidebar and dashboard greeting.
             </p>
           </div>
@@ -156,11 +156,11 @@ export function Settings() {
 
       {/* Appearance */}
       <section className="surface-card rounded-2xl p-6 space-y-4">
-        <div className="pb-4 border-b border-[#EFF1F8] dark:border-[#20294C]">
-          <h2 className="text-base font-bold text-[#151B3A] dark:text-[#E8ECFF]">
+        <div className="pb-4 border-b border-[#EFF1F8] dark:border-[#303947]">
+          <h2 className="text-base font-bold text-[#151B3A] dark:text-[#F1F5F9]">
             Appearance
           </h2>
-          <p className="text-xs text-[#646D8F] dark:text-slate-400">
+          <p className="text-xs text-[#646D8F] dark:text-[#94A3B8]">
             Choose between crisp light mode and low-glare dark mode.
           </p>
         </div>
@@ -172,16 +172,16 @@ export function Settings() {
             aria-pressed={settings.theme === 'light'}
             className={`p-4 rounded-xl border text-left flex items-center gap-3.5 cursor-pointer ${
               settings.theme === 'light'
-                ? 'border-[#5546F5] bg-[#F3F2FF] dark:bg-[#5546F5]/15'
-                : 'border-[#DCE0EE] dark:border-[#273156] hover:bg-[#F7F8FF] dark:hover:bg-[#1A2245]'
+                ? 'border-[#5546F5] bg-[#F3F2FF] dark:border-[#60A5FA] dark:bg-[#60A5FA]/12'
+                : 'border-[#DCE0EE] dark:border-[#303947] hover:bg-[#F7F8FF] dark:hover:bg-[#252E3B]'
             }`}
           >
             <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
               <Sun className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-sm font-bold text-[#151B3A] dark:text-[#E8ECFF]">Light Mode</p>
-              <p className="text-xs text-[#646D8F] dark:text-slate-400">
+              <p className="text-sm font-bold text-[#151B3A] dark:text-[#F1F5F9]">Light Mode</p>
+              <p className="text-xs text-[#646D8F] dark:text-[#94A3B8]">
                 Bright lavender canvas with navy sidebar
               </p>
             </div>
@@ -193,17 +193,17 @@ export function Settings() {
             aria-pressed={settings.theme === 'dark'}
             className={`p-4 rounded-xl border text-left flex items-center gap-3.5 cursor-pointer ${
               settings.theme === 'dark'
-                ? 'border-[#5546F5] bg-[#F3F2FF] dark:bg-[#5546F5]/15'
-                : 'border-[#DCE0EE] dark:border-[#273156] hover:bg-[#F7F8FF] dark:hover:bg-[#1A2245]'
+                ? 'border-[#5546F5] bg-[#F3F2FF] dark:border-[#60A5FA] dark:bg-[#60A5FA]/12'
+                : 'border-[#DCE0EE] dark:border-[#303947] hover:bg-[#F7F8FF] dark:hover:bg-[#252E3B]'
             }`}
           >
-            <div className="w-10 h-10 rounded-xl bg-indigo-500/20 text-[#988BFF] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-indigo-500/20 text-[#988BFF] dark:bg-[#60A5FA]/15 dark:text-[#60A5FA] flex items-center justify-center shrink-0">
               <Moon className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-sm font-bold text-[#151B3A] dark:text-[#E8ECFF]">Dark Mode</p>
-              <p className="text-xs text-[#646D8F] dark:text-slate-400">
-                Deep slate surfaces for comfortable focus
+              <p className="text-sm font-bold text-[#151B3A] dark:text-[#F1F5F9]">Dark Mode</p>
+              <p className="text-xs text-[#646D8F] dark:text-[#94A3B8]">
+                Graphite &amp; midnight-blue surfaces for focus
               </p>
             </div>
           </button>
@@ -212,15 +212,15 @@ export function Settings() {
 
       {/* Data Management */}
       <section className="surface-card rounded-2xl p-6 space-y-5">
-        <div className="flex items-center gap-2.5 pb-4 border-b border-[#EFF1F8] dark:border-[#20294C]">
-          <Database className="w-5 h-5 text-[#5546F5] dark:text-[#988BFF] shrink-0" />
+        <div className="flex items-center gap-2.5 pb-4 border-b border-[#EFF1F8] dark:border-[#303947]">
+          <Database className="w-5 h-5 text-[#5546F5] dark:text-[#60A5FA] shrink-0" />
           <div>
-            <h2 className="text-base font-bold text-[#151B3A] dark:text-[#E8ECFF]">
+            <h2 className="text-base font-bold text-[#151B3A] dark:text-[#F1F5F9]">
               Data Management
             </h2>
-            <p className="text-xs text-[#646D8F] dark:text-slate-400">
+            <p className="text-xs text-[#646D8F] dark:text-[#94A3B8]">
               All records persist locally in your browser&rsquo;s LocalStorage. Currently storing{' '}
-              <strong className="text-[#151B3A] dark:text-slate-200 tabular-nums">
+              <strong className="text-[#151B3A] dark:text-[#F1F5F9] tabular-nums">
                 {students.length}
               </strong>{' '}
               student record{students.length === 1 ? '' : 's'}.
@@ -259,7 +259,7 @@ export function Settings() {
           </Button>
         </div>
 
-        <p className="text-xs text-[#737B9B] dark:text-slate-400">
+        <p className="text-xs text-[#737B9B] dark:text-[#94A3B8]">
           Note: Browser LocalStorage is intended for demonstration and educational use, not sensitive production student data.
         </p>
       </section>

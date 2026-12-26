@@ -23,33 +23,35 @@ export function EnrollmentChart({ students }: EnrollmentChartProps) {
   const [period, setPeriod] = useState<6 | 12 | 'all'>(12);
 
   const isDark = settings.theme === 'dark';
+  const totalColor = isDark ? '#60A5FA' : '#5546F5';
+  const activeColor = isDark ? '#2DD4BF' : '#16A36A';
   const data = getEnrollmentTrend(students, period);
 
   return (
     <section className="surface-card rounded-2xl p-5 sm:p-6 flex flex-col h-full">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-[#EEF0FF] dark:bg-[#5546F5]/15 text-[#5546F5] dark:text-[#8E82FF] flex items-center justify-center">
+          <div className="w-8 h-8 rounded-lg bg-[#EEF0FF] dark:bg-[#60A5FA]/15 text-[#5546F5] dark:text-[#60A5FA] flex items-center justify-center">
             <BarChart3 className="w-4 h-4" />
           </div>
           <div>
-            <h2 className="text-base font-bold text-[#151B3A] dark:text-[#E8ECFF]">
+            <h2 className="text-base font-bold text-[#151B3A] dark:text-[#F1F5F9]">
               Student Overview
             </h2>
-            <p className="text-xs text-[#646D8F] dark:text-slate-400">
+            <p className="text-xs text-[#646D8F] dark:text-[#94A3B8]">
               Cumulative total vs active enrollments
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="hidden sm:flex items-center gap-3 text-xs font-medium text-[#646D8F] dark:text-slate-400">
+          <div className="hidden sm:flex items-center gap-3 text-xs font-medium text-[#646D8F] dark:text-[#94A3B8]">
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-2.5 h-0.5 rounded-full bg-[#5546F5]" />
+              <span className="w-2.5 h-0.5 rounded-full bg-[#5546F5] dark:bg-[#60A5FA]" />
               Total
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-2.5 h-0.5 rounded-full bg-[#16A36A]" />
+              <span className="w-2.5 h-0.5 rounded-full bg-[#16A36A] dark:bg-[#2DD4BF]" />
               Active
             </span>
           </div>
@@ -65,13 +67,13 @@ export function EnrollmentChart({ students }: EnrollmentChartProps) {
                 const val = e.target.value;
                 setPeriod(val === 'all' ? 'all' : (Number(val) as 6 | 12));
               }}
-              className="h-9 appearance-none pl-3.5 pr-8 rounded-xl border border-[#DCE0EE] dark:border-[#273156] bg-[#F7F8FF] dark:bg-[#0F152E] text-xs font-semibold text-[#151B3A] dark:text-slate-200 cursor-pointer focus:outline-none focus:border-[#5546F5]"
+              className="h-9 appearance-none pl-3.5 pr-8 rounded-xl border border-[#DCE0EE] dark:border-[#303947] bg-[#F7F8FF] dark:bg-[#222A36] text-xs font-semibold text-[#151B3A] dark:text-[#F1F5F9] cursor-pointer focus:outline-none focus:border-[#5546F5] dark:focus:border-[#60A5FA]"
             >
-              <option value="6">Last 6 Months</option>
-              <option value="12">Last 12 Months</option>
-              <option value="all">All Time</option>
+              <option value="6" className="dark:bg-[#222A36] dark:text-[#F1F5F9]">Last 6 Months</option>
+              <option value="12" className="dark:bg-[#222A36] dark:text-[#F1F5F9]">Last 12 Months</option>
+              <option value="all" className="dark:bg-[#222A36] dark:text-[#F1F5F9]">All Time</option>
             </select>
-            <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#737B9B] dark:text-slate-400" />
+            <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#737B9B] dark:text-[#94A3B8]" />
           </div>
         </div>
       </div>
@@ -88,18 +90,18 @@ export function EnrollmentChart({ students }: EnrollmentChartProps) {
             <AreaChart data={data} margin={{ top: 10, right: 12, left: -16, bottom: 0 }}>
               <defs>
                 <linearGradient id="totalStudentsFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#5546F5" stopOpacity={isDark ? 0.42 : 0.28} />
-                  <stop offset="95%" stopColor="#5546F5" stopOpacity={0.02} />
+                  <stop offset="5%" stopColor={totalColor} stopOpacity={isDark ? 0.34 : 0.28} />
+                  <stop offset="95%" stopColor={totalColor} stopOpacity={0.02} />
                 </linearGradient>
                 <linearGradient id="activeStudentsFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#16A36A" stopOpacity={isDark ? 0.28 : 0.18} />
-                  <stop offset="95%" stopColor="#16A36A" stopOpacity={0.01} />
+                  <stop offset="5%" stopColor={activeColor} stopOpacity={isDark ? 0.24 : 0.18} />
+                  <stop offset="95%" stopColor={activeColor} stopOpacity={0.01} />
                 </linearGradient>
               </defs>
               <CartesianGrid
                 strokeDasharray="4 4"
                 vertical={false}
-                stroke={isDark ? '#242E52' : '#E9ECF6'}
+                stroke={isDark ? '#303947' : '#E9ECF6'}
               />
               <XAxis
                 dataKey="label"
@@ -116,37 +118,51 @@ export function EnrollmentChart({ students }: EnrollmentChartProps) {
               />
               <Tooltip
                 contentStyle={{
-                  backgroundColor: isDark ? '#0B1028' : '#151B3A',
-                  border: '1px solid rgba(120,102,255,0.28)',
+                  backgroundColor: isDark ? '#222A36' : '#151B3A',
+                  border: isDark ? '1px solid #303947' : '1px solid rgba(120,102,255,0.28)',
                   borderRadius: '12px',
-                  color: '#FFFFFF',
+                  color: isDark ? '#F1F5F9' : '#FFFFFF',
                   fontSize: '12px',
                   padding: '8px 12px',
                 }}
-                labelStyle={{ color: '#C7D2FE', fontWeight: 600, marginBottom: '4px' }}
-                itemStyle={{ color: '#FFFFFF', padding: '1px 0' }}
+                labelStyle={{
+                  color: isDark ? '#94A3B8' : '#C7D2FE',
+                  fontWeight: 600,
+                  marginBottom: '4px',
+                }}
+                itemStyle={{ color: isDark ? '#F1F5F9' : '#FFFFFF', padding: '1px 0' }}
               />
               <Area
                 type="monotone"
                 dataKey="totalStudents"
                 name="Total Students"
-                stroke="#5546F5"
+                stroke={totalColor}
                 strokeWidth={2.5}
                 fillOpacity={1}
                 fill="url(#totalStudentsFill)"
                 isAnimationActive={false}
-                activeDot={{ r: 5, fill: '#5546F5', stroke: '#FFFFFF', strokeWidth: 2 }}
+                activeDot={{
+                  r: 5,
+                  fill: totalColor,
+                  stroke: isDark ? '#191F29' : '#FFFFFF',
+                  strokeWidth: 2,
+                }}
               />
               <Area
                 type="monotone"
                 dataKey="activeStudents"
                 name="Active Students"
-                stroke="#16A36A"
+                stroke={activeColor}
                 strokeWidth={2}
                 fillOpacity={1}
                 fill="url(#activeStudentsFill)"
                 isAnimationActive={false}
-                activeDot={{ r: 4, fill: '#16A36A', stroke: '#FFFFFF', strokeWidth: 2 }}
+                activeDot={{
+                  r: 4,
+                  fill: activeColor,
+                  stroke: isDark ? '#191F29' : '#FFFFFF',
+                  strokeWidth: 2,
+                }}
               />
             </AreaChart>
           </ResponsiveContainer>

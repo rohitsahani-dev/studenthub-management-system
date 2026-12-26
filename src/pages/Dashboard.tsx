@@ -70,10 +70,10 @@ export function Dashboard() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-[28px] font-bold tracking-tight text-[#151B3A] dark:text-[#E8ECFF]">
+          <h1 className="text-2xl sm:text-[28px] font-bold tracking-tight text-[#151B3A] dark:text-[#F1F5F9]">
             Welcome back, {firstName}!
           </h1>
-          <p className="mt-1 text-sm text-[#646D8F] dark:text-slate-400">
+          <p className="mt-1 text-sm text-[#646D8F] dark:text-[#94A3B8]">
             Here&rsquo;s what&rsquo;s happening with your students today.
           </p>
         </div>
@@ -138,17 +138,17 @@ export function Dashboard() {
         <div className="p-5 sm:p-6 flex flex-col gap-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-[#EEF0FF] dark:bg-[#5546F5]/15 text-[#5546F5] dark:text-[#8E82FF] flex items-center justify-center">
+              <div className="w-8 h-8 rounded-lg bg-[#EEF0FF] dark:bg-[#60A5FA]/15 text-[#5546F5] dark:text-[#60A5FA] flex items-center justify-center">
                 <Users className="w-4 h-4" />
               </div>
-              <h2 className="text-base font-bold text-[#151B3A] dark:text-[#E8ECFF]">
+              <h2 className="text-base font-bold text-[#151B3A] dark:text-[#F1F5F9]">
                 Students Management
               </h2>
             </div>
 
             <Link
               to="/students"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5546F5] dark:text-[#988BFF] hover:underline whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5546F5] dark:text-[#60A5FA] hover:underline whitespace-nowrap"
             >
               <span>View All Students</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -197,14 +197,14 @@ export function Dashboard() {
           />
         )}
 
-        <div className="px-5 sm:px-6 py-3.5 border-t border-[#EFF1F8] dark:border-[#20294C] flex flex-wrap items-center justify-between gap-2 text-xs text-[#646D8F] dark:text-slate-400">
+        <div className="px-5 sm:px-6 py-3.5 border-t border-[#EFF1F8] dark:border-[#303947] flex flex-wrap items-center justify-between gap-2 text-xs text-[#646D8F] dark:text-[#94A3B8]">
           <span className="tabular-nums">
             Showing {previewStudents.length} of {students.length} student
             {students.length === 1 ? '' : 's'}
           </span>
           <Link
             to="/students"
-            className="font-semibold text-[#5546F5] dark:text-[#988BFF] hover:underline"
+            className="font-semibold text-[#5546F5] dark:text-[#60A5FA] hover:underline"
           >
             Open full directory &rarr;
           </Link>

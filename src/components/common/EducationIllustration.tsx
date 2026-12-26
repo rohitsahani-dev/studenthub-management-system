@@ -35,12 +35,12 @@ export function EducationIllustration({ className = 'w-48 h-44' }: EducationIllu
       </defs>
 
       {/* Soft ground shadow */}
-      <ellipse cx="122" cy="186" rx="84" ry="13" fill="#5546F5" fillOpacity="0.14" />
+      <ellipse cx="122" cy="186" rx="84" ry="13" fill="#5546F5" fillOpacity="0.14" className="dark:fill-[#60A5FA]" />
 
       {/* Decorative sparkles */}
       <path d="M40 82L43 90L51 93L43 96L40 104L37 96L29 93L37 90L40 82Z" fill="#FFC94A" />
-      <path d="M204 102L206.5 108.5L213 111L206.5 113.5L204 120L201.5 113.5L195 111L201.5 108.5L204 102Z" fill="#7866FF" fillOpacity="0.7" />
-      <circle cx="195" cy="70" r="3.5" fill="#998BFF" fillOpacity="0.55" />
+      <path d="M204 102L206.5 108.5L213 111L206.5 113.5L204 120L201.5 113.5L195 111L201.5 108.5L204 102Z" fill="#7866FF" fillOpacity="0.7" className="dark:fill-[#60A5FA]" />
+      <circle cx="195" cy="70" r="3.5" fill="#998BFF" fillOpacity="0.55" className="dark:fill-[#2DD4BF]" />
 
       {/* Book base & pages */}
       <path
@@ -75,6 +75,7 @@ export function EducationIllustration({ className = 'w-48 h-44' }: EducationIllu
         stroke="#7866FF"
         strokeOpacity="0.28"
         strokeWidth="2"
+        className="dark:stroke-[#60A5FA]"
       />
 
       {/* Graduation cap mortarboard top */}

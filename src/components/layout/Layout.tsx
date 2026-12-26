@@ -12,7 +12,7 @@ export function Layout({ children }: LayoutProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <div className="min-h-screen flex app-canvas-bg text-[#151B3A] dark:text-[#E8ECFF]">
+    <div className="min-h-screen flex app-canvas-bg text-[#151B3A] dark:text-[#F1F5F9]">
       <Sidebar
         collapsed={sidebarCollapsed}
         mobileOpen={mobileMenuOpen}

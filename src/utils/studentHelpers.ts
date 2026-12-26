@@ -243,12 +243,12 @@ export function getInitials(name: string): string {
 }
 
 const AVATAR_PALETTES = [
-  'bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300',
-  'bg-violet-100 text-violet-700 dark:bg-violet-950 dark:text-violet-300',
-  'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300',
-  'bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300',
-  'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300',
-  'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300',
+  'bg-indigo-100 text-indigo-700 dark:bg-[#60A5FA]/15 dark:text-[#60A5FA]',
+  'bg-violet-100 text-violet-700 dark:bg-[#2DD4BF]/15 dark:text-[#2DD4BF]',
+  'bg-emerald-100 text-emerald-700 dark:bg-teal-500/15 dark:text-teal-300',
+  'bg-sky-100 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300',
+  'bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300',
+  'bg-rose-100 text-rose-700 dark:bg-slate-600/35 dark:text-slate-200',
 ];
 
 export function getAvatarPalette(seed: string): string {
@@ -283,24 +283,24 @@ export function formatDateTime(isoString: string): string {
 
 export function getCourseTone(course: string): string {
   const tones: Record<string, string> = {
-    BCA: 'bg-sky-50 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300',
-    'BSc CS': 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300',
-    BIT: 'bg-violet-50 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300',
+    BCA: 'bg-sky-50 text-sky-700 dark:bg-[#60A5FA]/15 dark:text-[#93C5FD]',
+    'BSc CS': 'bg-emerald-50 text-emerald-700 dark:bg-[#2DD4BF]/15 dark:text-[#5EEAD4]',
+    BIT: 'bg-violet-50 text-violet-700 dark:bg-sky-400/15 dark:text-sky-300',
     BBA: 'bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300',
-    'BSc IT': 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300',
-    BIM: 'bg-teal-50 text-teal-700 dark:bg-teal-500/15 dark:text-teal-300',
-    BBS: 'bg-orange-50 text-orange-700 dark:bg-orange-500/15 dark:text-orange-300',
-    MBA: 'bg-fuchsia-50 text-fuchsia-700 dark:bg-fuchsia-500/15 dark:text-fuchsia-300',
+    'BSc IT': 'bg-indigo-50 text-indigo-700 dark:bg-[#60A5FA]/20 dark:text-[#60A5FA]',
+    BIM: 'bg-teal-50 text-teal-700 dark:bg-teal-400/15 dark:text-teal-300',
+    BBS: 'bg-orange-50 text-orange-700 dark:bg-slate-600/35 dark:text-slate-200',
+    MBA: 'bg-fuchsia-50 text-fuchsia-700 dark:bg-cyan-500/15 dark:text-cyan-300',
   };
-  return tones[course] ?? 'bg-slate-100 text-slate-700 dark:bg-slate-500/15 dark:text-slate-300';
+  return tones[course] ?? 'bg-slate-100 text-slate-700 dark:bg-[#222A36] dark:text-[#CBD5E1]';
 }
 
 export function getStatusTone(status: StudentStatus): string {
   const tones: Record<StudentStatus, string> = {
-    Active: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300',
-    Graduated: 'bg-violet-50 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300',
+    Active: 'bg-emerald-50 text-emerald-700 dark:bg-[#2DD4BF]/15 dark:text-[#2DD4BF]',
+    Graduated: 'bg-violet-50 text-violet-700 dark:bg-[#60A5FA]/15 dark:text-[#60A5FA]',
     'On Leave': 'bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300',
-    Inactive: 'bg-slate-100 text-slate-600 dark:bg-slate-500/20 dark:text-slate-300',
+    Inactive: 'bg-slate-100 text-slate-600 dark:bg-[#222A36] dark:text-[#94A3B8]',
   };
   return tones[status] ?? tones.Inactive;
 }

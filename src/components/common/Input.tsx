@@ -25,7 +25,7 @@ export function Input({
       {label ? (
         <label
           htmlFor={id}
-          className="block text-sm font-semibold text-[#151B3A] dark:text-[#E8ECFF]"
+          className="block text-sm font-semibold text-[#151B3A] dark:text-[#F1F5F9]"
         >
           {label}
           {requiredMark ? <span className="text-[#EF4444] ml-0.5">*</span> : null}
@@ -33,7 +33,7 @@ export function Input({
       ) : null}
       <div className="relative flex items-center">
         {leftIcon ? (
-          <span className="pointer-events-none absolute left-3.5 text-[#737B9B] dark:text-slate-400 flex items-center">
+          <span className="pointer-events-none absolute left-3.5 text-[#737B9B] dark:text-[#94A3B8] flex items-center">
             {leftIcon}
           </span>
         ) : null}
@@ -41,12 +41,12 @@ export function Input({
           id={id}
           aria-invalid={Boolean(error)}
           aria-describedby={errorId}
-          className={`w-full h-11 rounded-xl border bg-white dark:bg-[#0F152E] text-sm text-[#151B3A] dark:text-[#E8ECFF] placeholder:text-[#8E96B5] dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 ${
+          className={`w-full h-11 rounded-xl border bg-white dark:bg-[#222A36] text-sm text-[#151B3A] dark:text-[#F1F5F9] placeholder:text-[#8E96B5] dark:placeholder:text-[#94A3B8]/65 focus:outline-none focus:ring-2 ${
             leftIcon ? 'pl-10 pr-3.5' : 'px-3.5'
           } ${
             error
               ? 'border-[#EF4444] focus:border-[#EF4444] focus:ring-[#EF4444]/20'
-              : 'border-[#DCE0EE] dark:border-[#273156] focus:border-[#5546F5] focus:ring-[#5546F5]/20'
+              : 'border-[#DCE0EE] dark:border-[#303947] focus:border-[#5546F5] dark:focus:border-[#60A5FA] focus:ring-[#5546F5]/20 dark:focus:ring-[#60A5FA]/20'
           } ${className}`}
           {...props}
         />
@@ -57,7 +57,7 @@ export function Input({
           <span>{error}</span>
         </p>
       ) : hint ? (
-        <p className="text-xs text-[#646D8F] dark:text-slate-400">{hint}</p>
+        <p className="text-xs text-[#646D8F] dark:text-[#94A3B8]">{hint}</p>
       ) : null}
     </div>
   );

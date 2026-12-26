@@ -40,12 +40,12 @@ export function StudentProfileCard({ student, onUploadAvatar }: StudentProfileCa
 
   return (
     <section className="surface-card rounded-2xl overflow-hidden flex flex-col h-full">
-      {/* Curved lavender header band */}
-      <div className="relative h-28 bg-gradient-to-br from-[#8170FF] via-[#6857F5] to-[#B4ACFF] dark:from-[#3C2EC4] dark:via-[#5546F5] dark:to-[#242B5E]">
+      {/* Curved header band */}
+      <div className="relative h-28 bg-gradient-to-br from-[#8170FF] via-[#6857F5] to-[#B4ACFF] dark:from-[#1E293B] dark:via-[#192334] dark:to-[#222A36]">
         <svg
           viewBox="0 0 400 60"
           preserveAspectRatio="none"
-          className="absolute bottom-0 left-0 right-0 w-full h-10 text-white dark:text-[#131936]"
+          className="absolute bottom-0 left-0 right-0 w-full h-10 text-white dark:text-[#191F29]"
           aria-hidden="true"
         >
           <path d="M0 38 Q200 0 400 38 L400 60 L0 60 Z" fill="currentColor" />
@@ -59,7 +59,7 @@ export function StudentProfileCard({ student, onUploadAvatar }: StudentProfileCa
             name={student.fullName}
             src={student.avatarUrl}
             size="xl"
-            className="ring-4 ring-white dark:ring-[#131936] shadow-md"
+            className="ring-4 ring-white dark:ring-[#191F29] shadow-md"
           />
           <input
             ref={fileInputRef}
@@ -74,13 +74,13 @@ export function StudentProfileCard({ student, onUploadAvatar }: StudentProfileCa
             onClick={() => fileInputRef.current?.click()}
             title="Upload profile photo"
             aria-label="Upload profile photo"
-            className="absolute bottom-1 right-1 w-9 h-9 rounded-full bg-[#151B3A] hover:bg-[#5546F5] text-white border-2 border-white dark:border-[#131936] flex items-center justify-center shadow-md cursor-pointer"
+            className="absolute bottom-1 right-1 w-9 h-9 rounded-full bg-[#151B3A] dark:bg-[#222A36] hover:bg-[#5546F5] dark:hover:bg-[#60A5FA] text-white dark:text-[#F1F5F9] dark:hover:text-[#0B0E13] border-2 border-white dark:border-[#191F29] flex items-center justify-center shadow-md cursor-pointer"
           >
             <Camera className="w-4 h-4" />
           </button>
         </div>
 
-        <h2 className="mt-4 text-xl font-bold text-[#151B3A] dark:text-[#E8ECFF]">
+        <h2 className="mt-4 text-xl font-bold text-[#151B3A] dark:text-[#F1F5F9]">
           {student.fullName}
         </h2>
 
@@ -92,31 +92,31 @@ export function StudentProfileCard({ student, onUploadAvatar }: StudentProfileCa
           {student.status}
         </span>
 
-        <p className="mt-2 font-mono text-xs font-semibold text-[#5A6282] dark:text-slate-300 bg-[#F3F4FC] dark:bg-[#0F152E] px-2.5 py-1 rounded-md tabular-nums">
+        <p className="mt-2 font-mono text-xs font-semibold text-[#5A6282] dark:text-[#94A3B8] bg-[#F3F4FC] dark:bg-[#222A36] px-2.5 py-1 rounded-md tabular-nums">
           {student.id}
         </p>
 
         {/* Academic quick stats */}
-        <div className="mt-5 pt-4 w-full border-t border-[#EFF1F8] dark:border-[#20294C] grid grid-cols-2 divide-x divide-[#EFF1F8] dark:divide-[#20294C]">
+        <div className="mt-5 pt-4 w-full border-t border-[#EFF1F8] dark:border-[#303947] grid grid-cols-2 divide-x divide-[#EFF1F8] dark:divide-[#303947]">
           <div className="px-2">
-            <div className="inline-flex items-center gap-1.5 text-sm font-bold text-[#151B3A] dark:text-[#E8ECFF]">
-              <GraduationCap className="w-4 h-4 text-[#5546F5] dark:text-[#988BFF]" />
+            <div className="inline-flex items-center gap-1.5 text-sm font-bold text-[#151B3A] dark:text-[#F1F5F9]">
+              <GraduationCap className="w-4 h-4 text-[#5546F5] dark:text-[#60A5FA]" />
               <span>{student.course}</span>
             </div>
-            <p className="mt-0.5 text-xs text-[#646D8F] dark:text-slate-400">Course</p>
+            <p className="mt-0.5 text-xs text-[#646D8F] dark:text-[#94A3B8]">Course</p>
           </div>
 
           <div className="px-2">
-            <div className="inline-flex items-center gap-1.5 text-sm font-bold text-[#151B3A] dark:text-[#E8ECFF] tabular-nums">
-              <Calendar className="w-4 h-4 text-[#5546F5] dark:text-[#988BFF]" />
+            <div className="inline-flex items-center gap-1.5 text-sm font-bold text-[#151B3A] dark:text-[#F1F5F9] tabular-nums">
+              <Calendar className="w-4 h-4 text-[#5546F5] dark:text-[#60A5FA]" />
               <span className="truncate">{formatDisplayDate(student.enrollmentDate)}</span>
             </div>
-            <p className="mt-0.5 text-xs text-[#646D8F] dark:text-slate-400">Enrolled</p>
+            <p className="mt-0.5 text-xs text-[#646D8F] dark:text-[#94A3B8]">Enrolled</p>
           </div>
         </div>
 
         {/* Motto quote box */}
-        <blockquote className="mt-5 w-full rounded-xl bg-[#F5F6FC] dark:bg-[#0F152E] px-4 py-3.5 text-xs italic text-[#4E577A] dark:text-slate-300">
+        <blockquote className="mt-5 w-full rounded-xl bg-[#F5F6FC] dark:bg-[#222A36] px-4 py-3.5 text-xs italic text-[#4E577A] dark:text-[#94A3B8]">
           &ldquo;Dream big, learn more, achieve more.&rdquo;
         </blockquote>
       </div>

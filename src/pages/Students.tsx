@@ -145,10 +145,10 @@ export function Students() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-[28px] font-bold tracking-tight text-[#151B3A] dark:text-[#E8ECFF]">
+          <h1 className="text-2xl sm:text-[28px] font-bold tracking-tight text-[#151B3A] dark:text-[#F1F5F9]">
             Students
           </h1>
-          <p className="mt-1 text-sm text-[#646D8F] dark:text-slate-400">
+          <p className="mt-1 text-sm text-[#646D8F] dark:text-[#94A3B8]">
             Manage and view all registered students.
           </p>
         </div>
@@ -217,8 +217,8 @@ export function Students() {
           />
 
           {selectedIds.length > 0 && viewMode === 'table' ? (
-            <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-[#F3F2FF] dark:bg-[#5546F5]/15 border border-[#DCD8FF] dark:border-[#5546F5]/30">
-              <span className="text-xs font-semibold text-[#151B3A] dark:text-[#E8ECFF] tabular-nums">
+            <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-[#F3F2FF] dark:bg-[#60A5FA]/12 border border-[#DCD8FF] dark:border-[#60A5FA]/30">
+              <span className="text-xs font-semibold text-[#151B3A] dark:text-[#F1F5F9] tabular-nums">
                 {selectedIds.length} student{selectedIds.length > 1 ? 's' : ''} selected
               </span>
               <div className="flex items-center gap-2">
@@ -284,8 +284,8 @@ export function Students() {
 
         {/* Pagination Footer */}
         {filteredAndSorted.length > 0 ? (
-          <div className="px-5 py-4 border-t border-[#EFF1F8] dark:border-[#20294C] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <p className="text-xs font-medium text-[#646D8F] dark:text-slate-400 tabular-nums">
+          <div className="px-5 py-4 border-t border-[#EFF1F8] dark:border-[#303947] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p className="text-xs font-medium text-[#646D8F] dark:text-[#94A3B8] tabular-nums">
               Showing {startIndex}&ndash;{endIndex} of {filteredAndSorted.length} student
               {filteredAndSorted.length === 1 ? '' : 's'}
             </p>
@@ -296,7 +296,7 @@ export function Students() {
                 disabled={currentPage <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
                 aria-label="Previous page"
-                className="w-8 h-8 rounded-lg border border-[#DCE0EE] dark:border-[#273156] inline-flex items-center justify-center text-[#394263] dark:text-slate-300 hover:bg-[#F5F5FF] dark:hover:bg-[#1E274A] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                className="w-8 h-8 rounded-lg border border-[#DCE0EE] dark:border-[#303947] dark:bg-[#222A36] inline-flex items-center justify-center text-[#394263] dark:text-[#94A3B8] hover:bg-[#F5F5FF] dark:hover:bg-[#252E3B] dark:hover:text-[#F1F5F9] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -310,8 +310,8 @@ export function Students() {
                   aria-current={num === currentPage ? 'page' : undefined}
                   className={`min-w-[32px] h-8 px-2 rounded-lg text-xs font-semibold tabular-nums cursor-pointer ${
                     num === currentPage
-                      ? 'bg-[#5546F5] text-white shadow-sm'
-                      : 'border border-[#DCE0EE] dark:border-[#273156] text-[#394263] dark:text-slate-300 hover:bg-[#F5F5FF] dark:hover:bg-[#1E274A]'
+                      ? 'bg-[#5546F5] text-white shadow-sm dark:bg-[#60A5FA] dark:text-[#0B0E13]'
+                      : 'border border-[#DCE0EE] dark:border-[#303947] dark:bg-[#222A36] text-[#394263] dark:text-[#94A3B8] hover:bg-[#F5F5FF] dark:hover:bg-[#252E3B] dark:hover:text-[#F1F5F9]'
                   }`}
                 >
                   {num}
@@ -323,7 +323,7 @@ export function Students() {
                 disabled={currentPage >= totalPages}
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                 aria-label="Next page"
-                className="w-8 h-8 rounded-lg border border-[#DCE0EE] dark:border-[#273156] inline-flex items-center justify-center text-[#394263] dark:text-slate-300 hover:bg-[#F5F5FF] dark:hover:bg-[#1E274A] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                className="w-8 h-8 rounded-lg border border-[#DCE0EE] dark:border-[#303947] dark:bg-[#222A36] inline-flex items-center justify-center text-[#394263] dark:text-[#94A3B8] hover:bg-[#F5F5FF] dark:hover:bg-[#252E3B] dark:hover:text-[#F1F5F9] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
